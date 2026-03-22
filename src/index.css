@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@theme {
+  --color-primary-50: #f0f7ff;
+  --color-primary-100: #e0effe;
+  --color-primary-200: #bae0fd;
+  --color-primary-300: #7cc8fb;
+  --color-primary-400: #38abf8;
+  --color-primary-500: #0e90e9;
+  --color-primary-600: #0273c7;
+  --color-primary-700: #035ba1;
+  --color-primary-800: #074d85;
+  --color-primary-900: #0c416e;
+  --color-primary-950: #082949;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Outfit", "Inter", "system-ui", "-apple-system", "sans-serif";
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --shadow-premium: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-slate-200;
+  }
+  body {
+    @apply bg-[#f8fafc] text-slate-900 antialiased selection:bg-primary-100 selection:text-primary-900 font-sans;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-premium rounded-2xl;
+}
+
+.premium-input {
+  @apply w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500 outline-none transition-all duration-300 placeholder:text-slate-400 font-medium;
+}
+
+.premium-select {
+  @apply w-full pl-4 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-4 focus:ring-primary-100 focus:border-primary-500 outline-none transition-all duration-300 placeholder:text-slate-400 font-medium appearance-none cursor-pointer;
+}
+
+.premium-input::-webkit-outer-spin-button,
+.premium-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.premium-label {
+  @apply block text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1.5 ml-1;
+}
+
+.premium-button {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:active:scale-100;
+}
+
+.premium-button-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:active:scale-100 bg-primary-600 text-white hover:bg-primary-700 shadow-lg shadow-primary-200 hover:shadow-xl hover:shadow-primary-300;
+}
+
+.premium-button-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:active:scale-100 border-2 border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    background: white;
+  }
+}
