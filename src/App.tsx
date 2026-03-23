@@ -33,6 +33,9 @@ function App() {
   };
 
   const subtotal = items.reduce((sum, item) => sum + item.total, 0);
+  const copiesSubtotal = items
+    .filter(item => item.category === 'Copies')
+    .reduce((sum, item) => sum + item.total, 0);
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 pb-20 no-print">
@@ -115,7 +118,9 @@ function App() {
               <h3 className="text-lg font-bold text-slate-800 uppercase tracking-wide">Checkout</h3>
             </div>
             <TotalsSummary 
+              items={items}
               subtotal={subtotal} 
+              copiesSubtotal={copiesSubtotal}
               discount={discount} 
               onDiscountChange={setDiscount}
               onPrint={() => handlePrint()}
@@ -132,6 +137,7 @@ function App() {
           customer={customer}
           discount={discount}
           subtotal={subtotal}
+          copiesSubtotal={copiesSubtotal}
         />
       </div>
 
